@@ -14,9 +14,9 @@ export function Signup({ onSwitchToLogin }) {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  // Real-time validations matching challenge specification
+  // Real-time validations
   const nameLen = formData.name.trim().length;
-  const isNameValid = nameLen >= 20 && nameLen <= 60;
+  const isNameValid = nameLen > 0;
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const isEmailValid = emailRegex.test(formData.email.trim());
@@ -43,7 +43,7 @@ export function Signup({ onSwitchToLogin }) {
     setError('');
 
     if (!isNameValid) {
-      setError('Name must be between 20 and 60 characters.');
+      setError('Name is required.');
       return;
     }
     if (!isEmailValid) {
@@ -174,12 +174,7 @@ export function Signup({ onSwitchToLogin }) {
           <form onSubmit={handleSubmit}>
             {/* Full Name */}
             <div className="form-group">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <label className="form-label">Full Name</label>
-                <span style={{ fontSize: '0.76rem', color: isNameValid ? 'var(--success)' : 'var(--text-dim)', fontWeight: 600 }}>
-                  {nameLen}/60 chars (min 20)
-                </span>
-              </div>
+              <label className="form-label">Full Name</label>
               <input
                 type="text"
                 name="name"
@@ -189,9 +184,6 @@ export function Signup({ onSwitchToLogin }) {
                 onChange={handleChange}
                 required
               />
-              <div className={`form-hint ${nameLen > 0 && !isNameValid ? 'error' : ''}`}>
-                <span>Must be between 20 and 60 characters</span>
-              </div>
             </div>
 
             {/* Email */}

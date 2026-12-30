@@ -448,8 +448,6 @@ function AddUserModal({ isOpen, onClose, onSuccess }) {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  const nameLen = formData.name.trim().length;
-  const isNameValid = nameLen >= 20 && nameLen <= 60;
   const isAddressValid = formData.address.trim().length > 0 && formData.address.trim().length <= 400;
 
   const handleSubmit = async (e) => {
@@ -504,16 +502,11 @@ function AddUserModal({ isOpen, onClose, onSuccess }) {
             </div>
 
             <div className="form-group">
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <label className="form-label">Full Name</label>
-                <span style={{ fontSize: '0.75rem', color: isNameValid ? 'var(--success)' : 'var(--text-dim)', fontWeight: 600 }}>
-                  {nameLen}/60 (min 20)
-                </span>
-              </div>
+              <label className="form-label">Full Name</label>
               <input
                 type="text"
                 className="form-input"
-                placeholder="Full Name (20 to 60 characters)"
+                placeholder="Full Name"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 required

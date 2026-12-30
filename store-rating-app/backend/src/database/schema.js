@@ -14,13 +14,14 @@ async function initSchema() {
     ? `
       CREATE TABLE IF NOT EXISTS users (
         id SERIAL PRIMARY KEY,
-        name VARCHAR(60) NOT NULL,
+        name TEXT NOT NULL,
         email VARCHAR(255) UNIQUE NOT NULL,
         password VARCHAR(255) NOT NULL,
         address VARCHAR(400) NOT NULL,
         role VARCHAR(20) NOT NULL CHECK(role IN ('ADMIN', 'USER', 'STORE_OWNER')),
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
+      ALTER TABLE users ALTER COLUMN name TYPE TEXT;
 
       CREATE TABLE IF NOT EXISTS stores (
         id SERIAL PRIMARY KEY,

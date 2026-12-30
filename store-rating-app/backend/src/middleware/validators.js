@@ -1,6 +1,6 @@
 /**
- * Validation rules according to challenge requirements:
- * - Name: Min 20 characters, Max 60 characters.
+ * Validation rules:
+ * - Name: Required (non-empty).
  * - Address: Max 400 characters.
  * - Password: 8-16 characters, must include at least one uppercase letter and one special character.
  * - Email: Must follow standard email validation rules.
@@ -13,10 +13,8 @@ function validateUserData({ name, email, password, address }) {
   const errors = [];
 
   // 1. Name validation
-  if (!name || typeof name !== 'string') {
+  if (!name || typeof name !== 'string' || name.trim().length === 0) {
     errors.push('Name is required.');
-  } else if (name.trim().length < 20 || name.trim().length > 60) {
-    errors.push('Name must be between 20 and 60 characters.');
   }
 
   // 2. Email validation
